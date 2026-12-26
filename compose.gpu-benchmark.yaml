@@ -1,0 +1,4 @@
+# Opt-in host-local vLLM access for benchmark only; keep API-key auth enabled.
+services:
+  vllm:
+    ports: ["127.0.0.1:8002:8002"]

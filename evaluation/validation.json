@@ -1,0 +1,1057 @@
+[
+  {
+    "document": "service-080",
+    "query": "How many retries are allowed for SVC-080?",
+    "positive": "The SVC-080 retry budget is 4 attempts before escalation.",
+    "negative": "The SVC-080 health-check threshold is 37 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-080:v2:0",
+        "text": "The SVC-080 retry budget is 4 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-080:v2:1",
+        "text": "The SVC-080 health-check threshold is 37 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-080:v2:0",
+          "quote": "The SVC-080 retry budget is 4 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-080",
+    "query": "What is the SVC-080 health-check timeout?",
+    "positive": "The SVC-080 health-check threshold is 37 seconds.",
+    "negative": "The SVC-080 retry budget is 4 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-080:v2:1",
+        "text": "The SVC-080 health-check threshold is 37 seconds."
+      },
+      {
+        "chunk_id": "acme:service-080:v2:0",
+        "text": "The SVC-080 retry budget is 4 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-080:v2:1",
+          "quote": "The SVC-080 health-check threshold is 37 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-080",
+    "query": "Before escalating SVC-080, what attempt budget is allowed?",
+    "positive": "The SVC-080 retry budget is 4 attempts before escalation.",
+    "negative": "The SVC-080 health-check threshold is 37 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-080:v2:0",
+        "text": "The SVC-080 retry budget is 4 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-080:v2:1",
+        "text": "The SVC-080 health-check threshold is 37 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-080:v2:0",
+          "quote": "The SVC-080 retry budget is 4 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-080",
+    "query": "How long can a health probe take for SVC-080?",
+    "positive": "The SVC-080 health-check threshold is 37 seconds.",
+    "negative": "The SVC-080 retry budget is 4 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-080:v2:1",
+        "text": "The SVC-080 health-check threshold is 37 seconds."
+      },
+      {
+        "chunk_id": "acme:service-080:v2:0",
+        "text": "The SVC-080 retry budget is 4 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-080:v2:1",
+          "quote": "The SVC-080 health-check threshold is 37 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-081",
+    "query": "How many retries are allowed for SVC-081?",
+    "positive": "The SVC-081 retry budget is 5 attempts before escalation.",
+    "negative": "The SVC-081 health-check threshold is 40 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-081:v2:0",
+        "text": "The SVC-081 retry budget is 5 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-081:v2:1",
+        "text": "The SVC-081 health-check threshold is 40 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-081:v2:0",
+          "quote": "The SVC-081 retry budget is 5 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-081",
+    "query": "What is the SVC-081 health-check timeout?",
+    "positive": "The SVC-081 health-check threshold is 40 seconds.",
+    "negative": "The SVC-081 retry budget is 5 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-081:v2:1",
+        "text": "The SVC-081 health-check threshold is 40 seconds."
+      },
+      {
+        "chunk_id": "acme:service-081:v2:0",
+        "text": "The SVC-081 retry budget is 5 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-081:v2:1",
+          "quote": "The SVC-081 health-check threshold is 40 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-081",
+    "query": "Before escalating SVC-081, what attempt budget is allowed?",
+    "positive": "The SVC-081 retry budget is 5 attempts before escalation.",
+    "negative": "The SVC-081 health-check threshold is 40 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-081:v2:0",
+        "text": "The SVC-081 retry budget is 5 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-081:v2:1",
+        "text": "The SVC-081 health-check threshold is 40 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-081:v2:0",
+          "quote": "The SVC-081 retry budget is 5 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-081",
+    "query": "How long can a health probe take for SVC-081?",
+    "positive": "The SVC-081 health-check threshold is 40 seconds.",
+    "negative": "The SVC-081 retry budget is 5 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-081:v2:1",
+        "text": "The SVC-081 health-check threshold is 40 seconds."
+      },
+      {
+        "chunk_id": "acme:service-081:v2:0",
+        "text": "The SVC-081 retry budget is 5 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-081:v2:1",
+          "quote": "The SVC-081 health-check threshold is 40 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-082",
+    "query": "How many retries are allowed for SVC-082?",
+    "positive": "The SVC-082 retry budget is 6 attempts before escalation.",
+    "negative": "The SVC-082 health-check threshold is 43 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-082:v2:0",
+        "text": "The SVC-082 retry budget is 6 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-082:v2:1",
+        "text": "The SVC-082 health-check threshold is 43 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-082:v2:0",
+          "quote": "The SVC-082 retry budget is 6 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-082",
+    "query": "What is the SVC-082 health-check timeout?",
+    "positive": "The SVC-082 health-check threshold is 43 seconds.",
+    "negative": "The SVC-082 retry budget is 6 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-082:v2:1",
+        "text": "The SVC-082 health-check threshold is 43 seconds."
+      },
+      {
+        "chunk_id": "acme:service-082:v2:0",
+        "text": "The SVC-082 retry budget is 6 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-082:v2:1",
+          "quote": "The SVC-082 health-check threshold is 43 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-082",
+    "query": "Before escalating SVC-082, what attempt budget is allowed?",
+    "positive": "The SVC-082 retry budget is 6 attempts before escalation.",
+    "negative": "The SVC-082 health-check threshold is 43 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-082:v2:0",
+        "text": "The SVC-082 retry budget is 6 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-082:v2:1",
+        "text": "The SVC-082 health-check threshold is 43 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-082:v2:0",
+          "quote": "The SVC-082 retry budget is 6 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-082",
+    "query": "How long can a health probe take for SVC-082?",
+    "positive": "The SVC-082 health-check threshold is 43 seconds.",
+    "negative": "The SVC-082 retry budget is 6 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-082:v2:1",
+        "text": "The SVC-082 health-check threshold is 43 seconds."
+      },
+      {
+        "chunk_id": "acme:service-082:v2:0",
+        "text": "The SVC-082 retry budget is 6 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-082:v2:1",
+          "quote": "The SVC-082 health-check threshold is 43 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-083",
+    "query": "How many retries are allowed for SVC-083?",
+    "positive": "The SVC-083 retry budget is 7 attempts before escalation.",
+    "negative": "The SVC-083 health-check threshold is 46 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-083:v2:0",
+        "text": "The SVC-083 retry budget is 7 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-083:v2:1",
+        "text": "The SVC-083 health-check threshold is 46 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-083:v2:0",
+          "quote": "The SVC-083 retry budget is 7 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-083",
+    "query": "What is the SVC-083 health-check timeout?",
+    "positive": "The SVC-083 health-check threshold is 46 seconds.",
+    "negative": "The SVC-083 retry budget is 7 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-083:v2:1",
+        "text": "The SVC-083 health-check threshold is 46 seconds."
+      },
+      {
+        "chunk_id": "acme:service-083:v2:0",
+        "text": "The SVC-083 retry budget is 7 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-083:v2:1",
+          "quote": "The SVC-083 health-check threshold is 46 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-083",
+    "query": "Before escalating SVC-083, what attempt budget is allowed?",
+    "positive": "The SVC-083 retry budget is 7 attempts before escalation.",
+    "negative": "The SVC-083 health-check threshold is 46 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-083:v2:0",
+        "text": "The SVC-083 retry budget is 7 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-083:v2:1",
+        "text": "The SVC-083 health-check threshold is 46 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-083:v2:0",
+          "quote": "The SVC-083 retry budget is 7 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-083",
+    "query": "How long can a health probe take for SVC-083?",
+    "positive": "The SVC-083 health-check threshold is 46 seconds.",
+    "negative": "The SVC-083 retry budget is 7 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-083:v2:1",
+        "text": "The SVC-083 health-check threshold is 46 seconds."
+      },
+      {
+        "chunk_id": "acme:service-083:v2:0",
+        "text": "The SVC-083 retry budget is 7 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-083:v2:1",
+          "quote": "The SVC-083 health-check threshold is 46 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-084",
+    "query": "How many retries are allowed for SVC-084?",
+    "positive": "The SVC-084 retry budget is 1 attempts before escalation.",
+    "negative": "The SVC-084 health-check threshold is 49 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-084:v2:0",
+        "text": "The SVC-084 retry budget is 1 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-084:v2:1",
+        "text": "The SVC-084 health-check threshold is 49 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-084:v2:0",
+          "quote": "The SVC-084 retry budget is 1 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-084",
+    "query": "What is the SVC-084 health-check timeout?",
+    "positive": "The SVC-084 health-check threshold is 49 seconds.",
+    "negative": "The SVC-084 retry budget is 1 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-084:v2:1",
+        "text": "The SVC-084 health-check threshold is 49 seconds."
+      },
+      {
+        "chunk_id": "acme:service-084:v2:0",
+        "text": "The SVC-084 retry budget is 1 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-084:v2:1",
+          "quote": "The SVC-084 health-check threshold is 49 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-084",
+    "query": "Before escalating SVC-084, what attempt budget is allowed?",
+    "positive": "The SVC-084 retry budget is 1 attempts before escalation.",
+    "negative": "The SVC-084 health-check threshold is 49 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-084:v2:0",
+        "text": "The SVC-084 retry budget is 1 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-084:v2:1",
+        "text": "The SVC-084 health-check threshold is 49 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-084:v2:0",
+          "quote": "The SVC-084 retry budget is 1 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-084",
+    "query": "How long can a health probe take for SVC-084?",
+    "positive": "The SVC-084 health-check threshold is 49 seconds.",
+    "negative": "The SVC-084 retry budget is 1 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-084:v2:1",
+        "text": "The SVC-084 health-check threshold is 49 seconds."
+      },
+      {
+        "chunk_id": "acme:service-084:v2:0",
+        "text": "The SVC-084 retry budget is 1 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-084:v2:1",
+          "quote": "The SVC-084 health-check threshold is 49 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-085",
+    "query": "How many retries are allowed for SVC-085?",
+    "positive": "The SVC-085 retry budget is 2 attempts before escalation.",
+    "negative": "The SVC-085 health-check threshold is 52 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-085:v2:0",
+        "text": "The SVC-085 retry budget is 2 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-085:v2:1",
+        "text": "The SVC-085 health-check threshold is 52 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-085:v2:0",
+          "quote": "The SVC-085 retry budget is 2 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-085",
+    "query": "What is the SVC-085 health-check timeout?",
+    "positive": "The SVC-085 health-check threshold is 52 seconds.",
+    "negative": "The SVC-085 retry budget is 2 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-085:v2:1",
+        "text": "The SVC-085 health-check threshold is 52 seconds."
+      },
+      {
+        "chunk_id": "acme:service-085:v2:0",
+        "text": "The SVC-085 retry budget is 2 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-085:v2:1",
+          "quote": "The SVC-085 health-check threshold is 52 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-085",
+    "query": "Before escalating SVC-085, what attempt budget is allowed?",
+    "positive": "The SVC-085 retry budget is 2 attempts before escalation.",
+    "negative": "The SVC-085 health-check threshold is 52 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-085:v2:0",
+        "text": "The SVC-085 retry budget is 2 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-085:v2:1",
+        "text": "The SVC-085 health-check threshold is 52 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-085:v2:0",
+          "quote": "The SVC-085 retry budget is 2 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-085",
+    "query": "How long can a health probe take for SVC-085?",
+    "positive": "The SVC-085 health-check threshold is 52 seconds.",
+    "negative": "The SVC-085 retry budget is 2 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-085:v2:1",
+        "text": "The SVC-085 health-check threshold is 52 seconds."
+      },
+      {
+        "chunk_id": "acme:service-085:v2:0",
+        "text": "The SVC-085 retry budget is 2 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-085:v2:1",
+          "quote": "The SVC-085 health-check threshold is 52 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-086",
+    "query": "How many retries are allowed for SVC-086?",
+    "positive": "The SVC-086 retry budget is 3 attempts before escalation.",
+    "negative": "The SVC-086 health-check threshold is 55 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-086:v2:0",
+        "text": "The SVC-086 retry budget is 3 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-086:v2:1",
+        "text": "The SVC-086 health-check threshold is 55 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-086:v2:0",
+          "quote": "The SVC-086 retry budget is 3 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-086",
+    "query": "What is the SVC-086 health-check timeout?",
+    "positive": "The SVC-086 health-check threshold is 55 seconds.",
+    "negative": "The SVC-086 retry budget is 3 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-086:v2:1",
+        "text": "The SVC-086 health-check threshold is 55 seconds."
+      },
+      {
+        "chunk_id": "acme:service-086:v2:0",
+        "text": "The SVC-086 retry budget is 3 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-086:v2:1",
+          "quote": "The SVC-086 health-check threshold is 55 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-086",
+    "query": "Before escalating SVC-086, what attempt budget is allowed?",
+    "positive": "The SVC-086 retry budget is 3 attempts before escalation.",
+    "negative": "The SVC-086 health-check threshold is 55 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-086:v2:0",
+        "text": "The SVC-086 retry budget is 3 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-086:v2:1",
+        "text": "The SVC-086 health-check threshold is 55 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-086:v2:0",
+          "quote": "The SVC-086 retry budget is 3 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-086",
+    "query": "How long can a health probe take for SVC-086?",
+    "positive": "The SVC-086 health-check threshold is 55 seconds.",
+    "negative": "The SVC-086 retry budget is 3 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-086:v2:1",
+        "text": "The SVC-086 health-check threshold is 55 seconds."
+      },
+      {
+        "chunk_id": "acme:service-086:v2:0",
+        "text": "The SVC-086 retry budget is 3 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-086:v2:1",
+          "quote": "The SVC-086 health-check threshold is 55 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-087",
+    "query": "How many retries are allowed for SVC-087?",
+    "positive": "The SVC-087 retry budget is 4 attempts before escalation.",
+    "negative": "The SVC-087 health-check threshold is 58 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-087:v2:0",
+        "text": "The SVC-087 retry budget is 4 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-087:v2:1",
+        "text": "The SVC-087 health-check threshold is 58 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-087:v2:0",
+          "quote": "The SVC-087 retry budget is 4 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-087",
+    "query": "What is the SVC-087 health-check timeout?",
+    "positive": "The SVC-087 health-check threshold is 58 seconds.",
+    "negative": "The SVC-087 retry budget is 4 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-087:v2:1",
+        "text": "The SVC-087 health-check threshold is 58 seconds."
+      },
+      {
+        "chunk_id": "acme:service-087:v2:0",
+        "text": "The SVC-087 retry budget is 4 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-087:v2:1",
+          "quote": "The SVC-087 health-check threshold is 58 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-087",
+    "query": "Before escalating SVC-087, what attempt budget is allowed?",
+    "positive": "The SVC-087 retry budget is 4 attempts before escalation.",
+    "negative": "The SVC-087 health-check threshold is 58 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-087:v2:0",
+        "text": "The SVC-087 retry budget is 4 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-087:v2:1",
+        "text": "The SVC-087 health-check threshold is 58 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-087:v2:0",
+          "quote": "The SVC-087 retry budget is 4 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-087",
+    "query": "How long can a health probe take for SVC-087?",
+    "positive": "The SVC-087 health-check threshold is 58 seconds.",
+    "negative": "The SVC-087 retry budget is 4 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-087:v2:1",
+        "text": "The SVC-087 health-check threshold is 58 seconds."
+      },
+      {
+        "chunk_id": "acme:service-087:v2:0",
+        "text": "The SVC-087 retry budget is 4 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-087:v2:1",
+          "quote": "The SVC-087 health-check threshold is 58 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-088",
+    "query": "How many retries are allowed for SVC-088?",
+    "positive": "The SVC-088 retry budget is 5 attempts before escalation.",
+    "negative": "The SVC-088 health-check threshold is 61 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-088:v2:0",
+        "text": "The SVC-088 retry budget is 5 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-088:v2:1",
+        "text": "The SVC-088 health-check threshold is 61 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-088:v2:0",
+          "quote": "The SVC-088 retry budget is 5 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-088",
+    "query": "What is the SVC-088 health-check timeout?",
+    "positive": "The SVC-088 health-check threshold is 61 seconds.",
+    "negative": "The SVC-088 retry budget is 5 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-088:v2:1",
+        "text": "The SVC-088 health-check threshold is 61 seconds."
+      },
+      {
+        "chunk_id": "acme:service-088:v2:0",
+        "text": "The SVC-088 retry budget is 5 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-088:v2:1",
+          "quote": "The SVC-088 health-check threshold is 61 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-088",
+    "query": "Before escalating SVC-088, what attempt budget is allowed?",
+    "positive": "The SVC-088 retry budget is 5 attempts before escalation.",
+    "negative": "The SVC-088 health-check threshold is 61 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-088:v2:0",
+        "text": "The SVC-088 retry budget is 5 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-088:v2:1",
+        "text": "The SVC-088 health-check threshold is 61 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-088:v2:0",
+          "quote": "The SVC-088 retry budget is 5 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-088",
+    "query": "How long can a health probe take for SVC-088?",
+    "positive": "The SVC-088 health-check threshold is 61 seconds.",
+    "negative": "The SVC-088 retry budget is 5 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-088:v2:1",
+        "text": "The SVC-088 health-check threshold is 61 seconds."
+      },
+      {
+        "chunk_id": "acme:service-088:v2:0",
+        "text": "The SVC-088 retry budget is 5 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-088:v2:1",
+          "quote": "The SVC-088 health-check threshold is 61 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-089",
+    "query": "How many retries are allowed for SVC-089?",
+    "positive": "The SVC-089 retry budget is 6 attempts before escalation.",
+    "negative": "The SVC-089 health-check threshold is 64 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-089:v2:0",
+        "text": "The SVC-089 retry budget is 6 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-089:v2:1",
+        "text": "The SVC-089 health-check threshold is 64 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-089:v2:0",
+          "quote": "The SVC-089 retry budget is 6 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-089",
+    "query": "What is the SVC-089 health-check timeout?",
+    "positive": "The SVC-089 health-check threshold is 64 seconds.",
+    "negative": "The SVC-089 retry budget is 6 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-089:v2:1",
+        "text": "The SVC-089 health-check threshold is 64 seconds."
+      },
+      {
+        "chunk_id": "acme:service-089:v2:0",
+        "text": "The SVC-089 retry budget is 6 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-089:v2:1",
+          "quote": "The SVC-089 health-check threshold is 64 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-089",
+    "query": "Before escalating SVC-089, what attempt budget is allowed?",
+    "positive": "The SVC-089 retry budget is 6 attempts before escalation.",
+    "negative": "The SVC-089 health-check threshold is 64 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-089:v2:0",
+        "text": "The SVC-089 retry budget is 6 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-089:v2:1",
+        "text": "The SVC-089 health-check threshold is 64 seconds."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-089:v2:0",
+          "quote": "The SVC-089 retry budget is 6 attempts before escalation."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-089",
+    "query": "How long can a health probe take for SVC-089?",
+    "positive": "The SVC-089 health-check threshold is 64 seconds.",
+    "negative": "The SVC-089 retry budget is 6 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-089:v2:1",
+        "text": "The SVC-089 health-check threshold is 64 seconds."
+      },
+      {
+        "chunk_id": "acme:service-089:v2:0",
+        "text": "The SVC-089 retry budget is 6 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": [
+        {
+          "chunk_id": "acme:service-089:v2:1",
+          "quote": "The SVC-089 health-check threshold is 64 seconds."
+        }
+      ]
+    }
+  },
+  {
+    "document": "service-080",
+    "query": "What is the service-080 cafeteria menu?",
+    "positive": "",
+    "negative": "The SVC-080 retry budget is 4 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-080:v2:0",
+        "text": "The SVC-080 retry budget is 4 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-080:v2:1",
+        "text": "The SVC-080 health-check threshold is 37 seconds."
+      }
+    ],
+    "target": {
+      "claims": []
+    }
+  },
+  {
+    "document": "service-080",
+    "query": "What is the service-080 cafeteria menu?",
+    "positive": "",
+    "negative": "The SVC-080 health-check threshold is 37 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-080:v2:1",
+        "text": "The SVC-080 health-check threshold is 37 seconds."
+      },
+      {
+        "chunk_id": "acme:service-080:v2:0",
+        "text": "The SVC-080 retry budget is 4 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": []
+    }
+  },
+  {
+    "document": "service-080",
+    "query": "What is the service-080 cafeteria menu?",
+    "positive": "",
+    "negative": "The SVC-080 retry budget is 4 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-080:v2:0",
+        "text": "The SVC-080 retry budget is 4 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-080:v2:1",
+        "text": "The SVC-080 health-check threshold is 37 seconds."
+      }
+    ],
+    "target": {
+      "claims": []
+    }
+  },
+  {
+    "document": "service-080",
+    "query": "What is the service-080 cafeteria menu?",
+    "positive": "",
+    "negative": "The SVC-080 health-check threshold is 37 seconds.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-080:v2:1",
+        "text": "The SVC-080 health-check threshold is 37 seconds."
+      },
+      {
+        "chunk_id": "acme:service-080:v2:0",
+        "text": "The SVC-080 retry budget is 4 attempts before escalation."
+      }
+    ],
+    "target": {
+      "claims": []
+    }
+  },
+  {
+    "document": "service-081",
+    "query": "What is the service-081 cafeteria menu?",
+    "positive": "",
+    "negative": "The SVC-081 retry budget is 5 attempts before escalation.",
+    "evidence": [
+      {
+        "chunk_id": "acme:service-081:v2:0",
+        "text": "The SVC-081 retry budget is 5 attempts before escalation."
+      },
+      {
+        "chunk_id": "acme:service-081:v2:1",
+        "text": "The SVC-081 health-check threshold is 40 seconds."
+      }
+    ],
+    "target": {
+      "claims": []
+    }
+  }
+]

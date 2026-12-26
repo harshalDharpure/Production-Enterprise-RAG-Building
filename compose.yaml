@@ -1,0 +1,16 @@
+services:
+  ragscale:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ragscale-data:/data
+    environment:
+      RAGSCALE_EXTRA_DOCS: "500"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 3s
+      retries: 4
+volumes:
+  ragscale-data:

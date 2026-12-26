@@ -1,0 +1,11 @@
+# Use this override after successful offline training/merging.
+# Set EMBED_MODEL=/trained/embedding, EMBED_REVISION=<release-id>,
+# LLM_REVISION=<release-id> in .env.production before deploying and re-ingesting.
+services:
+  models:
+    volumes:
+      - ./artifacts/embedding:/trained/embedding:ro
+  vllm:
+    volumes:
+      - ./artifacts/selector-merged:/trained/chat:ro
+    command: ["--model","/trained/chat","--served-model-name","${LLM_MODEL:-ragscale-chat}","--port","8002","--api-key","${LLM_API_KEY}","--max-model-len","8192","--gpu-memory-utilization","0.85","--max-num-seqs","8"]

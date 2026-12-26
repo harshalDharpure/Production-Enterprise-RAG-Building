@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragscale-enterprise"
+version = "3.0.0"
+description = "Deployable RAG stack with local reproducibility lab"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "fastapi>=0.110,<1", "uvicorn>=0.29,<1"]
+
+[project.optional-dependencies]
+production = ["httpx>=0.27,<1", "redis>=5,<7"]
+models = ["sentence-transformers>=3.4,<5", "torch>=2.4,<3"]
+training = ["transformers>=4.46,<5", "datasets>=3,<5", "accelerate>=1,<2", "peft>=0.14,<1", "torch>=2.4,<3", "sentence-transformers>=3.4,<5"]
+cold = ["boto3>=1.35,<2"]
+documents = ["pypdf>=5,<7", "python-docx>=1.1,<2"]
+dev = ["httpx>=0.27,<1", "PyYAML>=6,<7"]
+
+[tool.setuptools.packages.find]
+include = ["ragscale*"]
+
+[tool.setuptools.package-data]
+ragscale = ["static/*", "data/*.json"]

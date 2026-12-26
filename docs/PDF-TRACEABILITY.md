@@ -1,0 +1,19 @@
+# Design traceability — all nine pages
+
+Source: Bhavishya Pandit, *Why RAG Architectures Fail at Scale*, nine-page PDF. Text and rendered page diagrams reviewed. This independent implementation does not reproduce the author's artwork or adopt their illustrative metrics as measured product claims.
+
+| Page | Source content | RAGScale design decision | Evidence / acceptance |
+|---|---|---|---|
+| 1 | Cover and five-bottleneck framing | System is organized around retrieval, cost, evidence, ingestion and storage rather than only an LLM prompt. | Architecture and product console. |
+| 2 | Early prototype architecture succeeds initially; scale produces tail latency, cost and DB outages | Retain an unoptimized local baseline; compare it with an optimized lab and separate deployable stack. Measure repeated and first-use p95; observe failures. | benchmarks/local.json; run real evaluation and Grafana at target load. |
+| 3 | Latency from single-node vector search / memory I/O. Cache, INT8, horizontal shards. | Cache first, Qdrant HNSW/INT8/rescore, sharded RF cluster and explicit fan-out trace. | 4x local raw-vector-byte ratio; deployed vector accuracy, RSS, p95 and failure recovery remain gates. |
+| 4 | Duplicate and paraphrased queries drive model cost; exact, semantic and embedding reuse, cheaper routing. | L1 exact preserves case; L2 is scoped and guarded with lexical/number/polarity/identifier checks and simple route only; L3 embedding reuse; cheap extract/relevance path before generation. | Regression tests and live request counters, usage tokens. Re-measure false semantic hits, billable cost and throughput on actual workload. |
+| 5 | Stale policy and hallucination scenario; plan, execute, verify. | Latest version, corpus generation, group ACL; risk/compound split; structured quote selection; exact membership + relevance, partial/abstain. | Tenant/ACL/retired-version/fabricated-quote regressions; human entailment evaluation needed. |
+| 6 | Fixed chunk length destroys code/table/list structure and meaning; deliberate overlap. | v3 model-assisted adjacent-prose cosine boundary, headings, atomic fenced code/table/list groups, bounded 15% prose overlap on size boundary, explicit oversize rejection. | Unit tests using deterministic model stub validate behavior; real embedding-model segmentation and quality ablation required. PDF layout and OCR remain extraction limits. |
+| 7 | Monolithic index saturation; shards, compression, SSD hot tier, lower-cost cold tier. | Configured replicated HNSW/Qdrant on-disk originals, INT8 RAM index and payloads, Redis cache; operator export of actual collection dense/sparse vectors and ACLs to checksummed gzip, optional S3-compatible cold tier and staged restore. | Local archive roundtrip and tamper rejection tests; actual Qdrant export/restore and object lifecycle, SSD throughput, shard migration and RTO are deployment gates. Cold objects are not queried live; explicit rehydration is required. |
+| 8 | Newsletter / educational promotion | Not a technical product requirement. Credit source; do not reproduce promotional content. | Attribution in README. |
+| 9 | Author follow/share call to action | Not a technical product requirement. Create independent GitHub launch material. | docs/GITHUB-LAUNCH.md. |
+
+The PDF uses example figures for latency, memory, costs and volume. Those are contextual illustrations, **not RAGScale benchmarks or commitments**. The existing lab's raw metrics are separately labeled, and actual cluster/GPU measurements must be generated after deployment.
+
+Commercial interpretation: identify customer workload, failure costs, authorization, source validity, latency SLO, recall/grounding thresholds, deployment and support obligations. A high proposed price must be supported by a paid pilot and demonstrated business outcomes.

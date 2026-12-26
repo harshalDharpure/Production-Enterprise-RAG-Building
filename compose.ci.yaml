@@ -1,0 +1,23 @@
+x-q: &q
+  image: qdrant/qdrant:v1.13.6
+  restart: on-failure
+  environment:
+    QDRANT__CLUSTER__ENABLED: "true"
+    QDRANT__SERVICE__API_KEY: "ci-test-only-qdrant-secret-000000000000"
+services:
+  q1:
+    <<: *q
+    command: ["./qdrant","--uri","http://q1:6335"]
+    ports: ["127.0.0.1:6333:6333"]
+  q2:
+    <<: *q
+    command: ["./qdrant","--bootstrap","http://q1:6335","--uri","http://q2:6335"]
+    depends_on: [q1]
+  q3:
+    <<: *q
+    command: ["./qdrant","--bootstrap","http://q1:6335","--uri","http://q3:6335"]
+    depends_on: [q1]
+  redis:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    command: ["redis-server","--requirepass","ci-test-only-redis-secret"]

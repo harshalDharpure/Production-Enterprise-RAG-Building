@@ -1,0 +1,63 @@
+name: RAGScale quality gates
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install '.[production,documents,dev]'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m ragscale.benchmark --docs 100 --output /tmp/benchmark.json
+      - run: python scripts/validate_repo.py
+      - run: docker compose -f compose.ci.yaml config --quiet
+      - run: docker compose -f compose.yaml config --quiet
+  live-services:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install '.[production,documents,dev]'
+      - run: docker compose -f compose.ci.yaml up -d
+      - run: python -m unittest discover -s tests -p test_live_services.py -v
+        env:
+          RUN_LIVE_SERVICES: "1"
+          LIVE_QDRANT_URL: http://127.0.0.1:6333
+          LIVE_QDRANT_KEY: ci-test-only-qdrant-secret-000000000000
+          LIVE_REDIS_URL: redis://:ci-test-only-redis-secret@127.0.0.1:6379/0
+      - run: docker compose -f compose.ci.yaml logs
+        if: failure()
+      - run: docker compose -f compose.ci.yaml down -v
+        if: always()
+  image-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.production -t ragscale-api:test .
+  ui-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install '.[dev]' playwright
+      - run: playwright install --with-deps chromium
+      - run: node --check ragscale/static/console.js
+      - run: python scripts/browser_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: local-console-screenshots
+          path: artifacts/console/

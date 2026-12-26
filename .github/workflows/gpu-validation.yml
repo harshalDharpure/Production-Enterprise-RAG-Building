@@ -1,0 +1,31 @@
+name: GPU deployment validation
+on:
+  workflow_dispatch:
+    inputs:
+      endpoint:
+        description: "Trusted, pre-deployed RAGScale API URL reachable from the GPU runner"
+        required: true
+        default: "http://127.0.0.1:8000"
+permissions:
+  contents: read
+jobs:
+  gpu-validation:
+    runs-on: [self-hosted, linux, gpu]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install '.[production,dev]'
+      - run: python evaluation/runner.py --url "$RAG_ENDPOINT" --concurrency 2 --output evaluation/reports/quality.json
+        env:
+          RAG_ENDPOINT: ${{ inputs.endpoint }}
+          RAG_KEYS: ${{ secrets.RAG_KEYS }}
+      - run: python scripts/benchmark_vllm.py --requests 40 --concurrency 4 --sample-gpu
+        env:
+          LLM_URL: ${{ secrets.LLM_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ragscale-chat
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deployment-evaluation
+          path: evaluation/reports/

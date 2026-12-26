@@ -1,0 +1,64 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_ablation_metrics (test_assets.AssetTests.test_ablation_metrics) ... ok
+test_docx_table (test_assets.AssetTests.test_docx_table) ... ok
+test_empty_pdf_rejected (test_assets.AssetTests.test_empty_pdf_rejected) ... ok
+test_evaluation_disjoint (test_assets.AssetTests.test_evaluation_disjoint) ... ok
+test_markdown_ingest (test_assets.AssetTests.test_markdown_ingest) ... ok
+test_masked_assistant_tokens (test_assets.AssetTests.test_masked_assistant_tokens) ... ok
+test_stream_benchmark_usage (test_assets.AssetTests.test_stream_benchmark_usage) ... ok
+test_real_redis_and_three_node_qdrant (test_live_services.LiveServices.test_real_redis_and_three_node_qdrant) ... skipped 'requires dedicated live Qdrant/Redis services'
+test_bad_alias_profile (test_production.ClientContracts.test_bad_alias_profile) ... ok
+test_llm_structured_request (test_production.ClientContracts.test_llm_structured_request) ... ok
+test_model_invalid_scores (test_production.ClientContracts.test_model_invalid_scores) ... ok
+test_model_profile_and_vector_shape (test_production.ClientContracts.test_model_profile_and_vector_shape) ... ok
+test_qdrant_hybrid_pinned_acl_and_fusion (test_production.ClientContracts.test_qdrant_hybrid_pinned_acl_and_fusion) ... ok
+test_qdrant_reject_cross_tenant (test_production.ClientContracts.test_qdrant_reject_cross_tenant) ... ok
+test_acl (test_production.ConfigTests.test_acl) ... ok
+test_config_requires_long_tokens (test_production.ConfigTests.test_config_requires_long_tokens) ... ok
+test_principal_scope (test_production.ConfigTests.test_principal_scope) ... ok
+test_sparse (test_production.ConfigTests.test_sparse) ... ok
+test_large_atomic_rejected (test_production.IngestTests.test_large_atomic_rejected) ... ok
+test_path_traversal (test_production.IngestTests.test_path_traversal) ... ok
+test_version_and_group_preserved (test_production.IngestTests.test_version_and_group_preserved) ... ok
+test_fabricated_quote_rejected (test_production.PipelineTests.test_fabricated_quote_rejected) ... ok
+test_failure_abstains (test_production.PipelineTests.test_failure_abstains) ... ok
+test_group_isolation (test_production.PipelineTests.test_group_isolation) ... ok
+test_index_generation_invalidation (test_production.PipelineTests.test_index_generation_invalidation) ... ok
+test_metrics (test_production.PipelineTests.test_metrics) ... ok
+test_no_cache (test_production.PipelineTests.test_no_cache) ... ok
+test_rate_limit (test_production.PipelineTests.test_rate_limit) ... ok
+test_simple_and_guarded_l2 (test_production.PipelineTests.test_simple_and_guarded_l2) ... ok
+test_tenant_isolation (test_production.PipelineTests.test_tenant_isolation) ... ok
+test_unknown_abstains (test_production.PipelineTests.test_unknown_abstains) ... ok
+test_verified_current_and_exact_cache (test_production.PipelineTests.test_verified_current_and_exact_cache) ... ok
+test_api_auth_metrics_and_rate (test_production.ProductionAPI.test_api_auth_metrics_and_rate) ... ok
+test_dependency_failure (test_production.ProductionAPI.test_dependency_failure) ... ok
+test_api (test_system.APITests.test_api) ... ok
+test_embedding_reuse (test_system.ChunkingTests.test_embedding_reuse) ... ok
+test_expired_cache (test_system.ChunkingTests.test_expired_cache) ... ok
+test_ingestion (test_system.ChunkingTests.test_ingestion) ... ok
+test_latest_tenant_scoped (test_system.ChunkingTests.test_latest_tenant_scoped) ... ok
+test_prose_overlap (test_system.ChunkingTests.test_prose_overlap) ... ok
+test_structure (test_system.ChunkingTests.test_structure) ... ok
+test_cache_scope_top_k (test_system.EngineTests.test_cache_scope_top_k) ... ok
+test_code_quote (test_system.EngineTests.test_code_quote) ... ok
+test_current_policy (test_system.EngineTests.test_current_policy) ... ok
+test_exact_cache (test_system.EngineTests.test_exact_cache) ... ok
+test_fabricated_quote (test_system.EngineTests.test_fabricated_quote) ... ok
+test_multi_query (test_system.EngineTests.test_multi_query) ... ok
+test_payload_tier (test_system.EngineTests.test_payload_tier) ... ok
+test_quantized_vector_memory (test_system.EngineTests.test_quantized_vector_memory) ... ok
+test_remote_failure_fallback (test_system.EngineTests.test_remote_failure_fallback) ... ok
+test_remote_invalid_claim_rejected (test_system.EngineTests.test_remote_invalid_claim_rejected) ... ok
+test_remote_route_and_exact_evidence (test_system.EngineTests.test_remote_route_and_exact_evidence) ... ok
+test_risk_disables_semantic_cache (test_system.EngineTests.test_risk_disables_semantic_cache) ... ok
+test_semantic_cache (test_system.EngineTests.test_semantic_cache) ... ok
+test_table_quote (test_system.EngineTests.test_table_quote) ... ok
+test_tenant_isolation (test_system.EngineTests.test_tenant_isolation) ... ok
+test_unknown (test_system.EngineTests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 0.318s
+
+OK (skipped=1)

@@ -1,0 +1,1542 @@
+[
+  {
+    "tenant": "acme",
+    "key": "pto",
+    "version": 1,
+    "title": "PTO policy 2023 (retired)",
+    "text": "## Annual leave\nEmployees may carry over 10 PTO days into the following year.\n\n## Approval\nManagers approve annual leave through the HR portal.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "pto",
+    "version": 2,
+    "title": "PTO policy 2024 (current)",
+    "text": "## Annual leave\nEmployees may carry over 0 PTO days into the following year.\n\n## Approval\nManagers approve annual leave through the HR portal.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "vpn",
+    "version": 1,
+    "title": "Corporate VPN handbook",
+    "text": "## Connection troubleshooting\nTo reset the corporate VPN, revoke the existing device session and reconnect using multifactor authentication.\n\n## Escalation\nIf VPN authentication fails twice, contact the IT service desk.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "deploy",
+    "version": 1,
+    "title": "API deployment runbook",
+    "text": "## Deployment procedure\nDeploy API releases to staging before production.\n\n## Rollback procedure\nRoll back the API by deploying the previous verified container image.\n\n```bash\nkubectl rollout undo deployment/api\nkubectl rollout status deployment/api\n```\n\n## Recovery objective\nThe API recovery time objective is 15 minutes.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "security",
+    "version": 1,
+    "title": "Security incident response",
+    "text": "## Incident handling\nReport suspected security incidents to the security operations team within 30 minutes.\n\n## Data retention\nSecurity investigation logs are retained for 180 days.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "expense",
+    "version": 1,
+    "title": "Employee expense policy",
+    "text": "## Travel reimbursement\nSubmit travel reimbursement claims within 30 calendar days.\n\n| Expense | Limit |\n| --- | --- |\n| Meals | 50 USD per day |\n| Hotel | 150 USD per night |",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "backup",
+    "version": 1,
+    "title": "Database backup runbook",
+    "text": "## Backups\nProduction database backups are created every 6 hours.\n\n## Restore procedure\nRestore the latest snapshot to an isolated validation database before switching the application.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "onboard",
+    "version": 1,
+    "title": "Engineering onboarding",
+    "text": "## First week\nNew engineers must complete security training before requesting production access.\n\n## Access\nProduction access requires manager approval and an access review.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "northwind",
+    "key": "pto",
+    "version": 1,
+    "title": "Northwind leave policy",
+    "text": "## Annual leave\nEmployees may carry over 5 PTO days into the following year.\n\n## Internal identifier\nThe Northwind internal project codename is ORCHID-93.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "restricted",
+    "version": 1,
+    "title": "Engineering-only deployment note",
+    "groups": [
+      "engineering"
+    ],
+    "text": "## Internal deployment\nThe restricted change window is Tuesday at 19:00 UTC."
+  },
+  {
+    "tenant": "acme",
+    "key": "service-000",
+    "version": 2,
+    "title": "SVC-000 operational runbook",
+    "text": "## Recovery\nThe SVC-000 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-000 health-check threshold is 10 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-000",
+    "version": 1,
+    "title": "SVC-000 operational runbook archived",
+    "text": "The SVC-000 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-001",
+    "version": 2,
+    "title": "SVC-001 operational runbook",
+    "text": "## Recovery\nThe SVC-001 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-001 health-check threshold is 13 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-002",
+    "version": 2,
+    "title": "SVC-002 operational runbook",
+    "text": "## Recovery\nThe SVC-002 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-002 health-check threshold is 16 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-003",
+    "version": 2,
+    "title": "SVC-003 operational runbook",
+    "text": "## Recovery\nThe SVC-003 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-003 health-check threshold is 19 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-004",
+    "version": 2,
+    "title": "SVC-004 operational runbook",
+    "text": "## Recovery\nThe SVC-004 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-004 health-check threshold is 22 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-005",
+    "version": 2,
+    "title": "SVC-005 operational runbook",
+    "text": "## Recovery\nThe SVC-005 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-005 health-check threshold is 25 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-005",
+    "version": 1,
+    "title": "SVC-005 operational runbook archived",
+    "text": "The SVC-005 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-006",
+    "version": 2,
+    "title": "SVC-006 operational runbook",
+    "text": "## Recovery\nThe SVC-006 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-006 health-check threshold is 28 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-007",
+    "version": 2,
+    "title": "SVC-007 operational runbook",
+    "text": "## Recovery\nThe SVC-007 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-007 health-check threshold is 31 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-008",
+    "version": 2,
+    "title": "SVC-008 operational runbook",
+    "text": "## Recovery\nThe SVC-008 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-008 health-check threshold is 34 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-009",
+    "version": 2,
+    "title": "SVC-009 operational runbook",
+    "text": "## Recovery\nThe SVC-009 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-009 health-check threshold is 37 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-010",
+    "version": 2,
+    "title": "SVC-010 operational runbook",
+    "text": "## Recovery\nThe SVC-010 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-010 health-check threshold is 40 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-010",
+    "version": 1,
+    "title": "SVC-010 operational runbook archived",
+    "text": "The SVC-010 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-011",
+    "version": 2,
+    "title": "SVC-011 operational runbook",
+    "text": "## Recovery\nThe SVC-011 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-011 health-check threshold is 43 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-012",
+    "version": 2,
+    "title": "SVC-012 operational runbook",
+    "text": "## Recovery\nThe SVC-012 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-012 health-check threshold is 46 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-013",
+    "version": 2,
+    "title": "SVC-013 operational runbook",
+    "text": "## Recovery\nThe SVC-013 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-013 health-check threshold is 49 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-014",
+    "version": 2,
+    "title": "SVC-014 operational runbook",
+    "text": "## Recovery\nThe SVC-014 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-014 health-check threshold is 52 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-015",
+    "version": 2,
+    "title": "SVC-015 operational runbook",
+    "text": "## Recovery\nThe SVC-015 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-015 health-check threshold is 55 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-015",
+    "version": 1,
+    "title": "SVC-015 operational runbook archived",
+    "text": "The SVC-015 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-016",
+    "version": 2,
+    "title": "SVC-016 operational runbook",
+    "text": "## Recovery\nThe SVC-016 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-016 health-check threshold is 58 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-017",
+    "version": 2,
+    "title": "SVC-017 operational runbook",
+    "text": "## Recovery\nThe SVC-017 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-017 health-check threshold is 61 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-018",
+    "version": 2,
+    "title": "SVC-018 operational runbook",
+    "text": "## Recovery\nThe SVC-018 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-018 health-check threshold is 64 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-019",
+    "version": 2,
+    "title": "SVC-019 operational runbook",
+    "text": "## Recovery\nThe SVC-019 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-019 health-check threshold is 67 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-020",
+    "version": 2,
+    "title": "SVC-020 operational runbook",
+    "text": "## Recovery\nThe SVC-020 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-020 health-check threshold is 70 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-020",
+    "version": 1,
+    "title": "SVC-020 operational runbook archived",
+    "text": "The SVC-020 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-021",
+    "version": 2,
+    "title": "SVC-021 operational runbook",
+    "text": "## Recovery\nThe SVC-021 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-021 health-check threshold is 73 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-022",
+    "version": 2,
+    "title": "SVC-022 operational runbook",
+    "text": "## Recovery\nThe SVC-022 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-022 health-check threshold is 76 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-023",
+    "version": 2,
+    "title": "SVC-023 operational runbook",
+    "text": "## Recovery\nThe SVC-023 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-023 health-check threshold is 79 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-024",
+    "version": 2,
+    "title": "SVC-024 operational runbook",
+    "text": "## Recovery\nThe SVC-024 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-024 health-check threshold is 11 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-025",
+    "version": 2,
+    "title": "SVC-025 operational runbook",
+    "text": "## Recovery\nThe SVC-025 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-025 health-check threshold is 14 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-025",
+    "version": 1,
+    "title": "SVC-025 operational runbook archived",
+    "text": "The SVC-025 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-026",
+    "version": 2,
+    "title": "SVC-026 operational runbook",
+    "text": "## Recovery\nThe SVC-026 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-026 health-check threshold is 17 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-027",
+    "version": 2,
+    "title": "SVC-027 operational runbook",
+    "text": "## Recovery\nThe SVC-027 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-027 health-check threshold is 20 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-028",
+    "version": 2,
+    "title": "SVC-028 operational runbook",
+    "text": "## Recovery\nThe SVC-028 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-028 health-check threshold is 23 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-029",
+    "version": 2,
+    "title": "SVC-029 operational runbook",
+    "text": "## Recovery\nThe SVC-029 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-029 health-check threshold is 26 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-030",
+    "version": 2,
+    "title": "SVC-030 operational runbook",
+    "text": "## Recovery\nThe SVC-030 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-030 health-check threshold is 29 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-030",
+    "version": 1,
+    "title": "SVC-030 operational runbook archived",
+    "text": "The SVC-030 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-031",
+    "version": 2,
+    "title": "SVC-031 operational runbook",
+    "text": "## Recovery\nThe SVC-031 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-031 health-check threshold is 32 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-032",
+    "version": 2,
+    "title": "SVC-032 operational runbook",
+    "text": "## Recovery\nThe SVC-032 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-032 health-check threshold is 35 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-033",
+    "version": 2,
+    "title": "SVC-033 operational runbook",
+    "text": "## Recovery\nThe SVC-033 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-033 health-check threshold is 38 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-034",
+    "version": 2,
+    "title": "SVC-034 operational runbook",
+    "text": "## Recovery\nThe SVC-034 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-034 health-check threshold is 41 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-035",
+    "version": 2,
+    "title": "SVC-035 operational runbook",
+    "text": "## Recovery\nThe SVC-035 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-035 health-check threshold is 44 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-035",
+    "version": 1,
+    "title": "SVC-035 operational runbook archived",
+    "text": "The SVC-035 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-036",
+    "version": 2,
+    "title": "SVC-036 operational runbook",
+    "text": "## Recovery\nThe SVC-036 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-036 health-check threshold is 47 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-037",
+    "version": 2,
+    "title": "SVC-037 operational runbook",
+    "text": "## Recovery\nThe SVC-037 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-037 health-check threshold is 50 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-038",
+    "version": 2,
+    "title": "SVC-038 operational runbook",
+    "text": "## Recovery\nThe SVC-038 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-038 health-check threshold is 53 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-039",
+    "version": 2,
+    "title": "SVC-039 operational runbook",
+    "text": "## Recovery\nThe SVC-039 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-039 health-check threshold is 56 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-040",
+    "version": 2,
+    "title": "SVC-040 operational runbook",
+    "text": "## Recovery\nThe SVC-040 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-040 health-check threshold is 59 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-040",
+    "version": 1,
+    "title": "SVC-040 operational runbook archived",
+    "text": "The SVC-040 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-041",
+    "version": 2,
+    "title": "SVC-041 operational runbook",
+    "text": "## Recovery\nThe SVC-041 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-041 health-check threshold is 62 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-042",
+    "version": 2,
+    "title": "SVC-042 operational runbook",
+    "text": "## Recovery\nThe SVC-042 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-042 health-check threshold is 65 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-043",
+    "version": 2,
+    "title": "SVC-043 operational runbook",
+    "text": "## Recovery\nThe SVC-043 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-043 health-check threshold is 68 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-044",
+    "version": 2,
+    "title": "SVC-044 operational runbook",
+    "text": "## Recovery\nThe SVC-044 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-044 health-check threshold is 71 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-045",
+    "version": 2,
+    "title": "SVC-045 operational runbook",
+    "text": "## Recovery\nThe SVC-045 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-045 health-check threshold is 74 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-045",
+    "version": 1,
+    "title": "SVC-045 operational runbook archived",
+    "text": "The SVC-045 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-046",
+    "version": 2,
+    "title": "SVC-046 operational runbook",
+    "text": "## Recovery\nThe SVC-046 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-046 health-check threshold is 77 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-047",
+    "version": 2,
+    "title": "SVC-047 operational runbook",
+    "text": "## Recovery\nThe SVC-047 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-047 health-check threshold is 80 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-048",
+    "version": 2,
+    "title": "SVC-048 operational runbook",
+    "text": "## Recovery\nThe SVC-048 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-048 health-check threshold is 12 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-049",
+    "version": 2,
+    "title": "SVC-049 operational runbook",
+    "text": "## Recovery\nThe SVC-049 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-049 health-check threshold is 15 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-050",
+    "version": 2,
+    "title": "SVC-050 operational runbook",
+    "text": "## Recovery\nThe SVC-050 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-050 health-check threshold is 18 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-050",
+    "version": 1,
+    "title": "SVC-050 operational runbook archived",
+    "text": "The SVC-050 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-051",
+    "version": 2,
+    "title": "SVC-051 operational runbook",
+    "text": "## Recovery\nThe SVC-051 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-051 health-check threshold is 21 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-052",
+    "version": 2,
+    "title": "SVC-052 operational runbook",
+    "text": "## Recovery\nThe SVC-052 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-052 health-check threshold is 24 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-053",
+    "version": 2,
+    "title": "SVC-053 operational runbook",
+    "text": "## Recovery\nThe SVC-053 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-053 health-check threshold is 27 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-054",
+    "version": 2,
+    "title": "SVC-054 operational runbook",
+    "text": "## Recovery\nThe SVC-054 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-054 health-check threshold is 30 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-055",
+    "version": 2,
+    "title": "SVC-055 operational runbook",
+    "text": "## Recovery\nThe SVC-055 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-055 health-check threshold is 33 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-055",
+    "version": 1,
+    "title": "SVC-055 operational runbook archived",
+    "text": "The SVC-055 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-056",
+    "version": 2,
+    "title": "SVC-056 operational runbook",
+    "text": "## Recovery\nThe SVC-056 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-056 health-check threshold is 36 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-057",
+    "version": 2,
+    "title": "SVC-057 operational runbook",
+    "text": "## Recovery\nThe SVC-057 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-057 health-check threshold is 39 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-058",
+    "version": 2,
+    "title": "SVC-058 operational runbook",
+    "text": "## Recovery\nThe SVC-058 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-058 health-check threshold is 42 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-059",
+    "version": 2,
+    "title": "SVC-059 operational runbook",
+    "text": "## Recovery\nThe SVC-059 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-059 health-check threshold is 45 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-060",
+    "version": 2,
+    "title": "SVC-060 operational runbook",
+    "text": "## Recovery\nThe SVC-060 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-060 health-check threshold is 48 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-060",
+    "version": 1,
+    "title": "SVC-060 operational runbook archived",
+    "text": "The SVC-060 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-061",
+    "version": 2,
+    "title": "SVC-061 operational runbook",
+    "text": "## Recovery\nThe SVC-061 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-061 health-check threshold is 51 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-062",
+    "version": 2,
+    "title": "SVC-062 operational runbook",
+    "text": "## Recovery\nThe SVC-062 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-062 health-check threshold is 54 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-063",
+    "version": 2,
+    "title": "SVC-063 operational runbook",
+    "text": "## Recovery\nThe SVC-063 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-063 health-check threshold is 57 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-064",
+    "version": 2,
+    "title": "SVC-064 operational runbook",
+    "text": "## Recovery\nThe SVC-064 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-064 health-check threshold is 60 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-065",
+    "version": 2,
+    "title": "SVC-065 operational runbook",
+    "text": "## Recovery\nThe SVC-065 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-065 health-check threshold is 63 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-065",
+    "version": 1,
+    "title": "SVC-065 operational runbook archived",
+    "text": "The SVC-065 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-066",
+    "version": 2,
+    "title": "SVC-066 operational runbook",
+    "text": "## Recovery\nThe SVC-066 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-066 health-check threshold is 66 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-067",
+    "version": 2,
+    "title": "SVC-067 operational runbook",
+    "text": "## Recovery\nThe SVC-067 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-067 health-check threshold is 69 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-068",
+    "version": 2,
+    "title": "SVC-068 operational runbook",
+    "text": "## Recovery\nThe SVC-068 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-068 health-check threshold is 72 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-069",
+    "version": 2,
+    "title": "SVC-069 operational runbook",
+    "text": "## Recovery\nThe SVC-069 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-069 health-check threshold is 75 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-070",
+    "version": 2,
+    "title": "SVC-070 operational runbook",
+    "text": "## Recovery\nThe SVC-070 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-070 health-check threshold is 78 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-070",
+    "version": 1,
+    "title": "SVC-070 operational runbook archived",
+    "text": "The SVC-070 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-071",
+    "version": 2,
+    "title": "SVC-071 operational runbook",
+    "text": "## Recovery\nThe SVC-071 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-071 health-check threshold is 10 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-072",
+    "version": 2,
+    "title": "SVC-072 operational runbook",
+    "text": "## Recovery\nThe SVC-072 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-072 health-check threshold is 13 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-073",
+    "version": 2,
+    "title": "SVC-073 operational runbook",
+    "text": "## Recovery\nThe SVC-073 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-073 health-check threshold is 16 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-074",
+    "version": 2,
+    "title": "SVC-074 operational runbook",
+    "text": "## Recovery\nThe SVC-074 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-074 health-check threshold is 19 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-075",
+    "version": 2,
+    "title": "SVC-075 operational runbook",
+    "text": "## Recovery\nThe SVC-075 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-075 health-check threshold is 22 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-075",
+    "version": 1,
+    "title": "SVC-075 operational runbook archived",
+    "text": "The SVC-075 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-076",
+    "version": 2,
+    "title": "SVC-076 operational runbook",
+    "text": "## Recovery\nThe SVC-076 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-076 health-check threshold is 25 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-077",
+    "version": 2,
+    "title": "SVC-077 operational runbook",
+    "text": "## Recovery\nThe SVC-077 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-077 health-check threshold is 28 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-078",
+    "version": 2,
+    "title": "SVC-078 operational runbook",
+    "text": "## Recovery\nThe SVC-078 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-078 health-check threshold is 31 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-079",
+    "version": 2,
+    "title": "SVC-079 operational runbook",
+    "text": "## Recovery\nThe SVC-079 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-079 health-check threshold is 34 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-080",
+    "version": 2,
+    "title": "SVC-080 operational runbook",
+    "text": "## Recovery\nThe SVC-080 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-080 health-check threshold is 37 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-080",
+    "version": 1,
+    "title": "SVC-080 operational runbook archived",
+    "text": "The SVC-080 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-081",
+    "version": 2,
+    "title": "SVC-081 operational runbook",
+    "text": "## Recovery\nThe SVC-081 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-081 health-check threshold is 40 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-082",
+    "version": 2,
+    "title": "SVC-082 operational runbook",
+    "text": "## Recovery\nThe SVC-082 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-082 health-check threshold is 43 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-083",
+    "version": 2,
+    "title": "SVC-083 operational runbook",
+    "text": "## Recovery\nThe SVC-083 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-083 health-check threshold is 46 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-084",
+    "version": 2,
+    "title": "SVC-084 operational runbook",
+    "text": "## Recovery\nThe SVC-084 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-084 health-check threshold is 49 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-085",
+    "version": 2,
+    "title": "SVC-085 operational runbook",
+    "text": "## Recovery\nThe SVC-085 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-085 health-check threshold is 52 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-085",
+    "version": 1,
+    "title": "SVC-085 operational runbook archived",
+    "text": "The SVC-085 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-086",
+    "version": 2,
+    "title": "SVC-086 operational runbook",
+    "text": "## Recovery\nThe SVC-086 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-086 health-check threshold is 55 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-087",
+    "version": 2,
+    "title": "SVC-087 operational runbook",
+    "text": "## Recovery\nThe SVC-087 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-087 health-check threshold is 58 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-088",
+    "version": 2,
+    "title": "SVC-088 operational runbook",
+    "text": "## Recovery\nThe SVC-088 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-088 health-check threshold is 61 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-089",
+    "version": 2,
+    "title": "SVC-089 operational runbook",
+    "text": "## Recovery\nThe SVC-089 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-089 health-check threshold is 64 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-090",
+    "version": 2,
+    "title": "SVC-090 operational runbook",
+    "text": "## Recovery\nThe SVC-090 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-090 health-check threshold is 67 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-090",
+    "version": 1,
+    "title": "SVC-090 operational runbook archived",
+    "text": "The SVC-090 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-091",
+    "version": 2,
+    "title": "SVC-091 operational runbook",
+    "text": "## Recovery\nThe SVC-091 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-091 health-check threshold is 70 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-092",
+    "version": 2,
+    "title": "SVC-092 operational runbook",
+    "text": "## Recovery\nThe SVC-092 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-092 health-check threshold is 73 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-093",
+    "version": 2,
+    "title": "SVC-093 operational runbook",
+    "text": "## Recovery\nThe SVC-093 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-093 health-check threshold is 76 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-094",
+    "version": 2,
+    "title": "SVC-094 operational runbook",
+    "text": "## Recovery\nThe SVC-094 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-094 health-check threshold is 79 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-095",
+    "version": 2,
+    "title": "SVC-095 operational runbook",
+    "text": "## Recovery\nThe SVC-095 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-095 health-check threshold is 11 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-095",
+    "version": 1,
+    "title": "SVC-095 operational runbook archived",
+    "text": "The SVC-095 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-096",
+    "version": 2,
+    "title": "SVC-096 operational runbook",
+    "text": "## Recovery\nThe SVC-096 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-096 health-check threshold is 14 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-097",
+    "version": 2,
+    "title": "SVC-097 operational runbook",
+    "text": "## Recovery\nThe SVC-097 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-097 health-check threshold is 17 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-098",
+    "version": 2,
+    "title": "SVC-098 operational runbook",
+    "text": "## Recovery\nThe SVC-098 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-098 health-check threshold is 20 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-099",
+    "version": 2,
+    "title": "SVC-099 operational runbook",
+    "text": "## Recovery\nThe SVC-099 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-099 health-check threshold is 23 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-100",
+    "version": 2,
+    "title": "SVC-100 operational runbook",
+    "text": "## Recovery\nThe SVC-100 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-100 health-check threshold is 26 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-100",
+    "version": 1,
+    "title": "SVC-100 operational runbook archived",
+    "text": "The SVC-100 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-101",
+    "version": 2,
+    "title": "SVC-101 operational runbook",
+    "text": "## Recovery\nThe SVC-101 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-101 health-check threshold is 29 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-102",
+    "version": 2,
+    "title": "SVC-102 operational runbook",
+    "text": "## Recovery\nThe SVC-102 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-102 health-check threshold is 32 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-103",
+    "version": 2,
+    "title": "SVC-103 operational runbook",
+    "text": "## Recovery\nThe SVC-103 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-103 health-check threshold is 35 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-104",
+    "version": 2,
+    "title": "SVC-104 operational runbook",
+    "text": "## Recovery\nThe SVC-104 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-104 health-check threshold is 38 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-105",
+    "version": 2,
+    "title": "SVC-105 operational runbook",
+    "text": "## Recovery\nThe SVC-105 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-105 health-check threshold is 41 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-105",
+    "version": 1,
+    "title": "SVC-105 operational runbook archived",
+    "text": "The SVC-105 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-106",
+    "version": 2,
+    "title": "SVC-106 operational runbook",
+    "text": "## Recovery\nThe SVC-106 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-106 health-check threshold is 44 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-107",
+    "version": 2,
+    "title": "SVC-107 operational runbook",
+    "text": "## Recovery\nThe SVC-107 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-107 health-check threshold is 47 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-108",
+    "version": 2,
+    "title": "SVC-108 operational runbook",
+    "text": "## Recovery\nThe SVC-108 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-108 health-check threshold is 50 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-109",
+    "version": 2,
+    "title": "SVC-109 operational runbook",
+    "text": "## Recovery\nThe SVC-109 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-109 health-check threshold is 53 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-110",
+    "version": 2,
+    "title": "SVC-110 operational runbook",
+    "text": "## Recovery\nThe SVC-110 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-110 health-check threshold is 56 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-110",
+    "version": 1,
+    "title": "SVC-110 operational runbook archived",
+    "text": "The SVC-110 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-111",
+    "version": 2,
+    "title": "SVC-111 operational runbook",
+    "text": "## Recovery\nThe SVC-111 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-111 health-check threshold is 59 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-112",
+    "version": 2,
+    "title": "SVC-112 operational runbook",
+    "text": "## Recovery\nThe SVC-112 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-112 health-check threshold is 62 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-113",
+    "version": 2,
+    "title": "SVC-113 operational runbook",
+    "text": "## Recovery\nThe SVC-113 retry budget is 2 attempts before escalation.\n\n## Health checks\nThe SVC-113 health-check threshold is 65 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-114",
+    "version": 2,
+    "title": "SVC-114 operational runbook",
+    "text": "## Recovery\nThe SVC-114 retry budget is 3 attempts before escalation.\n\n## Health checks\nThe SVC-114 health-check threshold is 68 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-115",
+    "version": 2,
+    "title": "SVC-115 operational runbook",
+    "text": "## Recovery\nThe SVC-115 retry budget is 4 attempts before escalation.\n\n## Health checks\nThe SVC-115 health-check threshold is 71 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-115",
+    "version": 1,
+    "title": "SVC-115 operational runbook archived",
+    "text": "The SVC-115 retry budget is 99 attempts before escalation.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-116",
+    "version": 2,
+    "title": "SVC-116 operational runbook",
+    "text": "## Recovery\nThe SVC-116 retry budget is 5 attempts before escalation.\n\n## Health checks\nThe SVC-116 health-check threshold is 74 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-117",
+    "version": 2,
+    "title": "SVC-117 operational runbook",
+    "text": "## Recovery\nThe SVC-117 retry budget is 6 attempts before escalation.\n\n## Health checks\nThe SVC-117 health-check threshold is 77 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-118",
+    "version": 2,
+    "title": "SVC-118 operational runbook",
+    "text": "## Recovery\nThe SVC-118 retry budget is 7 attempts before escalation.\n\n## Health checks\nThe SVC-118 health-check threshold is 80 seconds.",
+    "groups": [
+      "*"
+    ]
+  },
+  {
+    "tenant": "acme",
+    "key": "service-119",
+    "version": 2,
+    "title": "SVC-119 operational runbook",
+    "text": "## Recovery\nThe SVC-119 retry budget is 1 attempts before escalation.\n\n## Health checks\nThe SVC-119 health-check threshold is 12 seconds.",
+    "groups": [
+      "*"
+    ]
+  }
+]

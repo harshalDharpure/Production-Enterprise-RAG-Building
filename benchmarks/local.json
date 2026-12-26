@@ -1,0 +1,330 @@
+{
+  "configuration": {
+    "synthetic_extra_docs": 1000,
+    "base_docs": 9,
+    "repeats": 12,
+    "concurrency": 4,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "embedding": "offline 384-d signed hashing",
+    "notes": "Single-machine, in-process exact search; mixed repeated workload; no LLM/network cost measured. Cold means first query per case, not empty OS caches. Raw vector matrices exclude lexical structures and payloads."
+  },
+  "results": {
+    "baseline": {
+      "structure_integrity": {
+        "full_code_block": false,
+        "full_expense_table": false
+      },
+      "retired_pto_chunks": 1,
+      "chunks": 1011,
+      "vector_matrix_bytes": 1552896,
+      "vector_bytes_per_chunk": 1536.0,
+      "cold_retrieval_hit_at_5": 1.0,
+      "cold_answer_accuracy": 1.0,
+      "cold_unknown_abstentions": 1,
+      "cold_p50_ms": 3.197,
+      "cold_p95_ms": 4.256,
+      "warm_requests": 204,
+      "warm_p50_ms": 7.221,
+      "warm_p95_ms": 15.589,
+      "warm_throughput_qps": 428.99,
+      "warm_response_cache_hit_rate": 0.0,
+      "warm_counters": {
+        "requests": 204,
+        "answered": 192,
+        "l1_hits": 0,
+        "l2_hits": 0,
+        "embedding_hits": 0,
+        "shard_searches": 204,
+        "llm_calls": 0,
+        "llm_failures": 0
+      },
+      "cold_cases": [
+        {
+          "query": "How many PTO days can I carry over?",
+          "expected_document": "pto",
+          "expected_version": 2,
+          "expected_snippet": "0 PTO days",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "Employees may carry over 0 PTO days into the following year. [1]"
+        },
+        {
+          "query": "How do I reset the corporate VPN?",
+          "expected_document": "vpn",
+          "expected_version": 1,
+          "expected_snippet": "revoke the existing device session",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "To reset the corporate VPN, revoke the existing device session and reconnect using multifactor authentication. [1]"
+        },
+        {
+          "query": "What is the API recovery time objective?",
+          "expected_document": "deploy",
+          "expected_version": 1,
+          "expected_snippet": "15 minutes",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "The API recovery time objective is 15 minutes. [1]"
+        },
+        {
+          "query": "How often are database backups created?",
+          "expected_document": "backup",
+          "expected_version": 1,
+          "expected_snippet": "6 hours",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "Production database backups are created every 6 hours. [1]"
+        },
+        {
+          "query": "When should I report a security incident?",
+          "expected_document": "security",
+          "expected_version": 1,
+          "expected_snippet": "30 minutes",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "Report suspected security incidents to the security operations team within 30 minutes. [1]"
+        },
+        {
+          "query": "How do I roll back the API?",
+          "expected_document": "deploy",
+          "expected_version": 1,
+          "expected_snippet": "previous verified container image",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "Roll back the API by deploying the previous verified container image. [1]"
+        },
+        {
+          "query": "When must I submit travel reimbursement claims?",
+          "expected_document": "expense",
+          "expected_version": 1,
+          "expected_snippet": "30 calendar days",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "Submit travel reimbursement claims within 30 calendar days. [1]"
+        },
+        {
+          "query": "What is required before requesting production access?",
+          "expected_document": "onboard",
+          "expected_version": 1,
+          "expected_snippet": "security training",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "New engineers must complete security training before requesting production access. [1]"
+        },
+        {
+          "query": "What is the hotel limit per night?",
+          "expected_document": "expense",
+          "expected_version": 1,
+          "expected_snippet": "150 USD per night",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "150 USD per night | [1]"
+        },
+        {
+          "query": "Which kubectl command performs rollout undo?",
+          "expected_document": "deploy",
+          "expected_version": 1,
+          "expected_snippet": "kubectl rollout undo deployment/api",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "kubectl rollout undo deployment/api [1]"
+        },
+        {
+          "query": "How many moons does Jupiter have?",
+          "expected_document": null,
+          "expected_version": null,
+          "expected_snippet": null,
+          "retrieval_hit": null,
+          "correct": true,
+          "answer": "Insufficient verified evidence for: How many moons does Jupiter have?"
+        },
+        {
+          "query": "What is the SVC00000 retry budget?",
+          "expected_document": "service-00000",
+          "expected_version": 1,
+          "expected_snippet": "1 attempts",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "The service SVC00000 retry budget is 1 attempts. [1]"
+        },
+        {
+          "query": "What is the SVC00500 retry budget?",
+          "expected_document": "service-00500",
+          "expected_version": 1,
+          "expected_snippet": "1 attempts",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "The service SVC00500 retry budget is 1 attempts. [1]"
+        },
+        {
+          "query": "What is the SVC00999 retry budget?",
+          "expected_document": "service-00999",
+          "expected_version": 1,
+          "expected_snippet": "5 attempts",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "The service SVC00999 retry budget is 5 attempts. [1]"
+        }
+      ]
+    },
+    "optimized": {
+      "structure_integrity": {
+        "full_code_block": true,
+        "full_expense_table": true
+      },
+      "retired_pto_chunks": 0,
+      "chunks": 1016,
+      "vector_matrix_bytes": 390144,
+      "vector_bytes_per_chunk": 384.0,
+      "cold_retrieval_hit_at_5": 1.0,
+      "cold_answer_accuracy": 1.0,
+      "cold_unknown_abstentions": 1,
+      "cold_p50_ms": 3.462,
+      "cold_p95_ms": 6.117,
+      "warm_requests": 204,
+      "warm_p50_ms": 0.035,
+      "warm_p95_ms": 5.554,
+      "warm_throughput_qps": 4144.06,
+      "warm_response_cache_hit_rate": 0.9314,
+      "warm_counters": {
+        "requests": 204,
+        "answered": 192,
+        "l1_hits": 166,
+        "l2_hits": 24,
+        "embedding_hits": 35,
+        "shard_searches": 56,
+        "llm_calls": 0,
+        "llm_failures": 0
+      },
+      "cold_cases": [
+        {
+          "query": "How many PTO days can I carry over?",
+          "expected_document": "pto",
+          "expected_version": 2,
+          "expected_snippet": "0 PTO days",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "Employees may carry over 0 PTO days into the following year. [1]"
+        },
+        {
+          "query": "How do I reset the corporate VPN?",
+          "expected_document": "vpn",
+          "expected_version": 1,
+          "expected_snippet": "revoke the existing device session",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "To reset the corporate VPN, revoke the existing device session and reconnect using multifactor authentication. [1]"
+        },
+        {
+          "query": "What is the API recovery time objective?",
+          "expected_document": "deploy",
+          "expected_version": 1,
+          "expected_snippet": "15 minutes",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "The API recovery time objective is 15 minutes. [1]"
+        },
+        {
+          "query": "How often are database backups created?",
+          "expected_document": "backup",
+          "expected_version": 1,
+          "expected_snippet": "6 hours",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "Production database backups are created every 6 hours. [1]"
+        },
+        {
+          "query": "When should I report a security incident?",
+          "expected_document": "security",
+          "expected_version": 1,
+          "expected_snippet": "30 minutes",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "Report suspected security incidents to the security operations team within 30 minutes. [1]"
+        },
+        {
+          "query": "How do I roll back the API?",
+          "expected_document": "deploy",
+          "expected_version": 1,
+          "expected_snippet": "previous verified container image",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "Roll back the API by deploying the previous verified container image. [1]"
+        },
+        {
+          "query": "When must I submit travel reimbursement claims?",
+          "expected_document": "expense",
+          "expected_version": 1,
+          "expected_snippet": "30 calendar days",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "Submit travel reimbursement claims within 30 calendar days. [1]"
+        },
+        {
+          "query": "What is required before requesting production access?",
+          "expected_document": "onboard",
+          "expected_version": 1,
+          "expected_snippet": "security training",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "New engineers must complete security training before requesting production access. [1]"
+        },
+        {
+          "query": "What is the hotel limit per night?",
+          "expected_document": "expense",
+          "expected_version": 1,
+          "expected_snippet": "150 USD per night",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "| Hotel | 150 USD per night | [1]"
+        },
+        {
+          "query": "Which kubectl command performs rollout undo?",
+          "expected_document": "deploy",
+          "expected_version": 1,
+          "expected_snippet": "kubectl rollout undo deployment/api",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "kubectl rollout undo deployment/api [1]"
+        },
+        {
+          "query": "How many moons does Jupiter have?",
+          "expected_document": null,
+          "expected_version": null,
+          "expected_snippet": null,
+          "retrieval_hit": null,
+          "correct": true,
+          "answer": "Insufficient verified evidence for: How many moons does Jupiter have"
+        },
+        {
+          "query": "What is the SVC00000 retry budget?",
+          "expected_document": "service-00000",
+          "expected_version": 1,
+          "expected_snippet": "1 attempts",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "The service SVC00000 retry budget is 1 attempts. [1]"
+        },
+        {
+          "query": "What is the SVC00500 retry budget?",
+          "expected_document": "service-00500",
+          "expected_version": 1,
+          "expected_snippet": "1 attempts",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "The service SVC00500 retry budget is 1 attempts. [1]"
+        },
+        {
+          "query": "What is the SVC00999 retry budget?",
+          "expected_document": "service-00999",
+          "expected_version": 1,
+          "expected_snippet": "5 attempts",
+          "retrieval_hit": true,
+          "correct": true,
+          "answer": "The service SVC00999 retry budget is 5 attempts. [1]"
+        }
+      ]
+    }
+  }
+}

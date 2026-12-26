@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAGScale Enterprise — Knowledge Operations</title>
+<link rel="stylesheet" href="/console.css">
+<script src="/console.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="logo"><div class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></div><div><strong>RAGScale<span>.</span></strong><small>ENTERPRISE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Workspace navigation">
+    <a class="nav-item active" href="#workspace"><span class="nav-icon">⌘</span> Query workspace</a>
+    <a class="nav-item" href="#trace-panel"><span class="nav-icon">↳</span> Retrieval trace</a>
+    <a class="nav-item" href="#usage-panel"><span class="nav-icon">▤</span> Usage &amp; metrics</a>
+    <a class="nav-item" href="#sources-panel"><span class="nav-icon">▧</span> Evidence explorer</a>
+  </nav>
+  <div class="nav-label second">DEVELOPER</div>
+  <nav aria-label="Developer navigation"><a class="nav-item" href="/docs"><span class="nav-icon">⌗</span> API reference <span class="ext">↗</span></a></nav>
+  <div class="sidebar-bottom">
+    <div class="environment"><span class="status-dot" id="side-dot"></span><div><b id="environment">Checking environment</b><small id="environment-note">Connecting to API</small></div></div>
+    <div class="side-foot">RAGScale <span>v3</span></div>
+  </div>
+</aside>
+<div class="main-wrap">
+<header class="topbar">
+  <span class="breadcrumb">Knowledge operations <span>/</span> Query workspace</span>
+  <div class="top-actions"><span class="health" id="health"><span class="status-dot" id="health-dot"></span><span id="health-text">Checking</span></span><button class="outline" id="refresh" type="button">Refresh status</button></div>
+</header>
+<main>
+<section class="hero" id="workspace">
+  <div><div class="eyebrow" id="profile-label">KNOWLEDGE OPERATIONS</div><h1>Ask with confidence<span>.</span></h1><p>Retrieve authorized knowledge, verify evidence and inspect every step of the answer.</p></div>
+  <div class="hero-right"><span class="identity-icon">RS</span><div><b id="identity">Not connected</b><small id="identity-sub">Use a workspace token</small></div></div>
+</section>
+<section class="auth-bar" aria-label="Workspace authentication">
+  <div class="auth-key"><span class="key-icon">◇</span><label for="token">Workspace token <small id="token-help">Bearer credential</small></label></div>
+  <input id="token" type="password" placeholder="Enter your API token" autocomplete="off" aria-label="Workspace token">
+  <button id="connect" type="button" class="outline">Connect</button><button id="disconnect" type="button" class="text-btn" hidden>Disconnect</button>
+  <span id="auth-message" role="status"></span>
+</section>
+<section class="stats" aria-label="Last query metrics">
+  <div class="stat"><div class="stat-label">Response latency<span>◷</span></div><strong id="latency">—</strong><small id="latency-note">Last completed request</small></div>
+  <div class="stat"><div class="stat-label">Response cache<span>◫</span></div><strong id="cache">—</strong><small>Exact or semantic reuse</small></div>
+  <div class="stat"><div class="stat-label">Source evidence<span>▤</span></div><strong id="source-count">—</strong><small>Verified citations</small></div>
+  <div class="stat"><div class="stat-label">Model requests<span>◇</span></div><strong id="llm-calls">—</strong><small>Generation calls per query</small></div>
+</section>
+<div class="workspace-grid">
+<section class="panel query-panel">
+  <div class="panel-head"><div><h2>Query workspace</h2><p>Inspect a real knowledge request</p></div><span class="tag" id="route-profile">Optimized</span></div>
+  <label for="query">Your question</label>
+  <textarea id="query" maxlength="1500" rows="4">How many PTO days can I carry over?</textarea>
+  <div class="input-foot"><small id="charcount">0 / 1500</small><small>Ctrl + Enter to submit</small></div>
+  <div class="sample-label">Try an example</div>
+  <div class="samples"><button data-q="How many PTO days can I carry over?">Current policy</button><button data-q="How do I reset the corporate VPN?">VPN reset</button><button data-q="How do I roll back the API and what is the recovery time objective?">Multi-step</button><button data-q="What is the restricted change window?">Restricted access</button><button data-q="How many moons does Jupiter have?">Unknown question</button></div>
+  <div class="config"><div><label for="k">Retrieval candidates</label><select id="k"><option>3</option><option selected>5</option><option>10</option></select></div><div id="mode-box" hidden><label for="mode">Pipeline</label><select id="mode"><option value="optimized">Optimized</option><option value="baseline">Baseline</option></select></div><label class="check"><input id="bypass" type="checkbox"> Bypass caches</label></div>
+  <button class="primary" id="run" type="button">Run retrieval <span>→</span></button>
+  <p id="error" class="error" role="alert"></p>
+</section>
+<section class="panel answer-panel">
+  <div class="panel-head"><div><h2>Verified response</h2><p>Grounded in retrieved source passages</p></div><span class="tag" id="status">Awaiting query</span></div>
+  <div id="answer" class="answer muted">Run a question to view the answer and its supporting evidence.</div>
+  <div id="citations" class="citations"></div>
+  <div class="answer-footer"><small id="request-id">No request submitted</small><button type="button" id="copy" class="outline" disabled>Copy response</button></div>
+</section>
+</div>
+<section class="panel trace-panel" id="trace-panel">
+  <div class="panel-head"><div><h2>Retrieval trace</h2><p>Observed execution for the latest request</p></div><span class="tag" id="trace-route">No trace</span></div>
+  <div class="pipeline" id="pipeline"></div>
+  <div class="detail-grid"><div class="details"><h3>Execution details</h3><div id="trace" class="muted">No query trace yet.</div></div><div class="details"><h3>Stage latency</h3><div id="timings" class="muted">Timing breakdown is available after a production request.</div></div></div>
+</section>
+<div class="bottom-grid">
+<section class="panel" id="usage-panel"><div class="panel-head"><div><h2>Usage &amp; metrics</h2><p>Authenticated principal, current API process</p></div><button class="outline" id="refresh-metrics" type="button">Refresh</button></div><div class="usage-grid" id="counters"><p class="muted">Connect to view usage.</p></div><div class="estimate"><h3>Costs are workload-dependent</h3><p>Use generation request counts and measured serving costs to estimate savings. No price assumptions or fabricated savings are applied.</p></div></section>
+<section class="panel" id="sources-panel"><div class="panel-head"><div><h2>Evidence explorer</h2><p>Ranked candidates returned for this query</p></div><span class="tag" id="candidate-count">—</span></div><div class="table-wrap"><table><thead><tr><th>Source</th><th>Version</th><th>Score</th><th>Chunk</th></tr></thead><tbody id="hits"></tbody></table></div><p class="muted empty" id="empty">Candidate results appear after retrieval.</p></section>
+</div>
+<footer>Evidence verification checks source membership and relevance; it does not prove factual truth. <span id="foot-profile">Deployment profile pending.</span></footer>
+</main>
+</div></div>
+</body></html>

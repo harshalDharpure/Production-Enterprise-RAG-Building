@@ -1,0 +1,18 @@
+groups:
+  - name: ragscale
+    rules:
+      - alert: RAGScaleTargetDown
+        expr: up{job="ragscale"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "RAGScale metrics scrape unavailable"}
+      - alert: RAGScaleHighErrorRate
+        expr: sum(rate(ragscale_events_total{event="request",outcome="failed"}[5m])) / clamp_min(sum(rate(ragscale_events_total{event="request"}[5m])), 0.001) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "RAGScale request failure rate above 5%"}
+      - alert: RAGScaleHighTailLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(ragscale_stage_duration_seconds_bucket{stage="request"}[5m]))) > 5
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "RAGScale p95 latency above 5 seconds (provisional threshold)"}
