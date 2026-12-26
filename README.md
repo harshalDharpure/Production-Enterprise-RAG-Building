@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # RAGScale Enterprise
 
 **Reliable enterprise knowledge operations, from prototype to deployment.**
@@ -136,6 +136,3 @@ Inspired by Bhavishya Pandit's *Why RAG Architectures Fail at Scale*. The archit
 
 MIT licensed code. Model and third-party dependencies have their own licenses; review those before commercial deployment.
 =======
-# Production-Enterprise-RAG-Building
-Production Enterprise RAG Building
->>>>>>> c23cca961d4ad727e4896fbfd6511e880ffaf4a0
