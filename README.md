@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RAGScale Enterprise
 
 **Reliable enterprise knowledge operations, from prototype to deployment.**
@@ -134,3 +135,7 @@ python scripts/validate_repo.py
 Inspired by Bhavishya Pandit's *Why RAG Architectures Fail at Scale*. The architecture and implementation are original; the PDF and its design artwork are not redistributed. [All-page traceability](docs/PDF-TRACEABILITY.md) identifies which engineering principles were implemented, what remains to measure, and which pages were editorial.
 
 MIT licensed code. Model and third-party dependencies have their own licenses; review those before commercial deployment.
+=======
+# Production-Enterprise-RAG-Building
+Production Enterprise RAG Building
+>>>>>>> c23cca961d4ad727e4896fbfd6511e880ffaf4a0
