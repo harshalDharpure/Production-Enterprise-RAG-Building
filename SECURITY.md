@@ -6,4 +6,6 @@ Query auth derives tenant and group membership server-side. Qdrant applies ACL f
 
 Use an operator-controlled corpus and trusted internal model services. Scanned PDFs require upstream OCR. Parsing untrusted files should happen in isolated jobs with resource limits and malware scanning. Corpus publication is atomic; in-flight old generations can finish after cutover, so implement an immediate deny mechanism for critical revocations. Retention/deletion must cover documents, generations, caches, LLM service logs, backups and artifacts. Do not roll back revoked material.
 
-No automatic real-data or model upload is performed. Models are downloaded by your deployment. Pin versions/digests, review licenses and scan dependencies before production. Rotate secrets via a coordinated rollout. Report vulnerabilities via the repository's private security advisory process once enabled; never include secrets or real corpus data in an issue.
+No automatic real-data or model upload is performed. Models are downloaded by your deployment. Pin versions/digests, review licenses and scan dependencies before production. Rotate secrets via a coordinated rollout.
+
+Use [GitHub private vulnerability reporting](https://github.com/harshalDharpure/Production-Enterprise-RAG-Building/security/advisories/new). Include the affected version, local or deployment profile, observed impact, and a minimal reproduction with fictional data. Keep credentials and private source documents out of reports.

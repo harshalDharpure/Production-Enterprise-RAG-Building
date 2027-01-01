@@ -1,6 +1,7 @@
 """Tenant-partitioned exact vector search; local shards and SQLite payload tier."""
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
@@ -15,7 +16,7 @@ class PayloadStore:
     def __init__(self, path: Path, chunks: list[Chunk], hot_capacity: int):
         self.path, self.hot_capacity = path, hot_capacity
         self.hot, self.lock = OrderedDict(), Lock()
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS payload (id TEXT PRIMARY KEY, body TEXT NOT NULL)")
             db.execute("DELETE FROM payload")
             db.executemany("INSERT INTO payload VALUES (?,?)",[(c.id,json.dumps(asdict(c))) for c in chunks])
@@ -24,7 +25,7 @@ class PayloadStore:
             if cid in self.hot:
                 self.hot.move_to_end(cid)
                 return self.hot[cid],True
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db:
             row = db.execute("SELECT body FROM payload WHERE id=?",(cid,)).fetchone()
         if row is None:
             raise KeyError(cid)

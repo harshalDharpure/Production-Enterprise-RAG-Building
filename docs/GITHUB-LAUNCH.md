@@ -1,6 +1,6 @@
 # GitHub launch kit
 
-Repository: **ragscale-enterprise**
+Repository: [RAGScale Enterprise on GitHub](https://github.com/harshalDharpure/Production-Enterprise-RAG-Building)
 
 Suggested GitHub description:
 > Enterprise RAG engineering lab and deployable stack — ACL-aware hybrid Qdrant, Redis L1/L2/L3, verified evidence, vLLM, semantic chunking, cold archives, Kubernetes and reproducible evaluation.
@@ -30,7 +30,7 @@ The checked-in local benchmark illustrates both gains and trade-offs. Real clust
 
 If you're working on RAG systems, I'd love feedback on the retrieval and verification architecture, especially the approach to ACL-scoped caching and index generation.
 
-Repository: [insert your actual public repository URL after publication]
+Repository: https://github.com/harshalDharpure/Production-Enterprise-RAG-Building
 
 ## Release steps
 

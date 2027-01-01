@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and benchmark results
+    url: https://github.com/harshalDharpure/Production-Enterprise-RAG-Building/discussions
+    about: Ask about the lab or compare reproducible results with other users.
+  - name: Private vulnerability report
+    url: https://github.com/harshalDharpure/Production-Enterprise-RAG-Building/security/advisories/new
+    about: Report suspected vulnerabilities privately.

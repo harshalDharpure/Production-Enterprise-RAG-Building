@@ -1,138 +1,95 @@
-
 # RAGScale Enterprise
 
-**Reliable enterprise knowledge operations, from prototype to deployment.**
+A runnable retrieval-augmented generation lab and a deployable reference stack. Compare a baseline with an optimized pipeline, inspect the evidence behind each answer, and measure what caching and quantization change.
 
-A production-oriented RAG system that tackles latency, cost, unsupported answers, broken context, and vector-index saturation as **engineering problems**, not prompt tricks.
+[![RAGScale quality gates](https://github.com/harshalDharpure/Production-Enterprise-RAG-Building/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/harshalDharpure/Production-Enterprise-RAG-Building/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![MIT license](https://img.shields.io/badge/license-MIT-15803D)](LICENSE)
 
-`Python 3.11+` · `FastAPI` · `Qdrant` · `Redis` · `vLLM` · `Kubernetes` · `Prometheus`
+[Quickstart](#quickstart) · [Architecture](#architecture) · [Benchmarks](#benchmarks) · [Deployment](#deployment) · [Contributing](CONTRIBUTING.md)
 
-**[Run the local console](#quick-start)** · **[Production deployment](docs/GETTING-STARTED.md)** · **[Architecture](docs/PRODUCTION-ARCHITECTURE.md)** · **[PDF design traceability](docs/PDF-TRACEABILITY.md)** · **[Validation](docs/VALIDATION.md)**
+![Recording of the local RAGScale console. It shows a cited PTO policy answer, a repeat request served from the exact cache, and an unsupported question that the system declines to answer.](docs/assets/local-console.gif)
 
-## Why this exists
+## Quickstart
 
-Many RAG demos succeed on a small corpus but fail when repeated requests, evolving documents, cross-tenant authorization and storage pressure enter the picture. RAGScale gives operators an inspectable, versioned retrieval pipeline and a way to measure the tradeoffs before deployment.
-
-- **Fast repeat queries:** exact and guarded semantic caches plus reusable embeddings.
-- **Evidence first:** risk-based routing, subquestion planning, retrieval, reranking, citation checks, partial answers and abstention.
-- **Current knowledge:** validated PDF, DOCX, Markdown and TXT ingestion; greatest version per document; immutable generation activation.
-- **Intelligent preprocessing:** model-embedding topic boundaries, structural blocks and bounded prose overlap.
-- **Scale-out storage:** replicated Qdrant HNSW, dense/sparse retrieval, native INT8 index, on-disk originals, portable checksummed cold vector archives.
-- **Operational visibility:** real per-query traces, usage counters, Prometheus latency/error metrics, Grafana and a compact enterprise console.
-
-> **Release scope.** This repository contains runnable local evaluation code and a separate production deployment candidate. Offline/contract tests are executed; actual distributed services, real-model/GPU measurements, cluster recovery and deployment acceptance must run on your infrastructure. Do not represent the local figures as a 50-million-vector benchmark or production SLA.
-
-## Quick start
-
-Try the **local lab** first; no external LLM, GPU or cloud API is required.
+Use Python 3.11 or newer. The local lab runs with a fictional corpus and works without a GPU, cloud account, model download, or API key.
 
 ```bash
+git clone https://github.com/harshalDharpure/Production-Enterprise-RAG-Building.git
+cd Production-Enterprise-RAG-Building
 python -m venv .venv
-source .venv/bin/activate       # Windows: .venv\Scripts\Activate.ps1
-python -m pip install '.[dev]'
-uvicorn ragscale.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open <http://localhost:8000>. The local profile clearly identifies itself and uses a synthetic knowledge base. Connect with `acme-demo-token`. Try the current PTO policy twice; observe the cited v2 policy and exact-cache hit. Switch to baseline mode, bypass caches, inspect candidate scores, or ask an unsupported question. Use `northwind-demo-token` for the different tenant. The demo is not a public production authentication mechanism.
+Activate the environment with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\Activate.ps1` in PowerShell. Then start the API.
 
-Production uses the **same console** with a real workspace token and actual Qdrant, Redis, BGE embeddings, CrossEncoder reranking and vLLM requests. It displays dependency readiness, generation IDs, measured stage latencies and usage from your deployment rather than invented data.
+```bash
+python -m pip install .
+python -m uvicorn ragscale.api:app --host 127.0.0.1 --port 8000
+```
+
+Open [the local console](http://127.0.0.1:8000) and connect with the lab token `acme-demo-token`. The interactive API is at [localhost:8000/docs](http://127.0.0.1:8000/docs). Keep demo credentials and the lab on loopback.
+
+| Try this | Observe |
+| --- | --- |
+| Run **Current policy** | Acme permits **0 carryover days**, with a citation from the current policy. |
+| Run the same question again | The **Response cache** indicator shows **L1**. Toggle **Bypass caches** to run the pipeline again. |
+| Select **Unknown question** | The system abstains when it cannot retrieve supporting evidence. |
+| Reconnect with `northwind-demo-token` and run **Current policy** | Northwind returns its own policy of **5 carryover days**. |
+
+Compare **Baseline** and **Optimized** using the pipeline selector. [More scenarios and REST examples](docs/LOCAL-LAB.md#try-these-scenarios)
 
 ## Architecture
 
+The baseline and optimized pipelines share a console for inspecting citations, ranked candidates, cache results, and execution traces. The local profile uses a CPU index and deterministic fixtures. The deployment profile adds Redis, Qdrant, model services, and shared telemetry.
+
 ```mermaid
-flowchart TD
-  C[Enterprise console / REST API] --> A[Auth tenant + group scope]
-  A --> R{Redis L1 exact / L2 semantic}
-  R -->|hit| O[Verified response]
-  R -->|miss| P[Risk route and query plan]
-  P --> E[Redis L3 and BGE embeddings]
-  E --> Q[Qdrant dense + sparse three peers]
-  Q --> X[Reciprocal rank fusion + cross-encoder]
-  X --> S{Simple / verified}
-  S -->|simple| L[Extract evidence]
-  S -->|complex| V[vLLM structured quote selection]
-  L --> G[Source membership + relevance]
-  V --> G
-  G --> O
-  I[Versioned source corpus] --> B[Model-assisted semantic chunking]
-  B --> T[Staged generation]
-  T --> Q
-  T --> H[Atomic alias activation]
-  Q --> Z[Operator cold vector archive]
-  Z -->|verified restore| T
-  A --> M[Prometheus / Grafana]
-  V --> M
+flowchart LR
+    C["Console or API client"] --> A["Authenticate and pin index generation"]
+    A --> K{"Scoped cache hit?"}
+    K -->|Yes| O["Answer with citations"]
+    K -->|No| R["Plan query and run ACL-filtered hybrid retrieval"]
+    R --> X["Fuse candidates and rerank"]
+    X --> S["Extract or select quotes with vLLM"]
+    S --> V{"Evidence checks"}
+    V -->|Supported| O
+    V -->|Insufficient| P["Partial answer or abstention"]
 ```
 
-## Reproducible numbers (local lab)
+Ingestion preserves the structure of tables, lists, and code while using topic boundaries to split prose. The ingestion job builds a new index generation, validates it, and switches the active alias after publication. Redis response keys include the authorization scope and index generation. [Production architecture](docs/PRODUCTION-ARCHITECTURE.md) · [Local architecture](docs/ARCHITECTURE.md) · [Archive and restore](docs/COLD-STORAGE.md)
 
-The original checked-in benchmark compares exact-search baseline and optimized pipeline on **1,009 fictional documents**, 204 repeated requests per mode, concurrency four. See the [raw measurements](benchmarks/local.json) and [methodology](docs/LOCAL-LAB.md).
+## Benchmarks
+
+The checked-in CPU run used **1,009 fictional documents**, 204 repeated requests per pipeline, and concurrency four.
 
 | Metric | Baseline | Optimized |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Repeated-query p95 | 15.589 ms | 5.554 ms |
-| Raw vector bytes / chunk | 1,536 | 384 |
-| Response-cache hit rate | 0% | 93.1% |
 | First-use p95 | 4.256 ms | 6.117 ms |
+| Raw vector bytes per chunk | 1,536 B | 384 B |
+| Repeated-workload response cache hits | 0% | 93.1% |
 
-Coordination increased first-use latency in this particular run. Neither the PDF's illustrative figures nor these offline numbers are claims about the distributed deployment. The real-stack evaluation and GPU benchmark scripts generate new measurements after deployment.
-
-## A deployment candidate, not just the demo
-
-| Component | Deployment path |
-|---|---|
-| Real embedding and relevance models | Private Sentence Transformers model service |
-| Vector search | Three Qdrant peers, 3 shards, RF 2, HNSW, INT8, on-disk storage |
-| Model serving | OpenAI-compatible vLLM, actual streaming TTFT/TPOT benchmark |
-| Shared cache | Redis L1/L2/L3, authorization/generation-scoped entries, rate limiting |
-| Data lifecycle | Staged index validation, atomic publication, cold archive / checksum restore |
-| Infrastructure | Compose, Kubernetes, PVCs, readiness probes, HPA, disruption budgets |
-| Quality | Retrieval ablation, 139 labeled fictional test cases, document-disjoint training |
-| Adaptation | Optional LoRA SFT and contrastive embedding adaptation |
-| Monitoring | Per-query trace, Prometheus, Grafana, failure alerts |
-
-Deploy on an appropriate Linux GPU server:
+The optimized pipeline reduced repeated-query latency and used fewer raw vector bytes per chunk. First-use p95 increased in the same run. These measurements describe the local CPU lab. [Raw results](benchmarks/local.json) · [Methodology](docs/LOCAL-LAB.md#measured-benchmark)
 
 ```bash
-python scripts/setup_env.py
-docker compose --env-file .env.production -f compose.production.yaml up -d --build
-docker compose --env-file .env.production -f compose.production.yaml --profile ops run --rm ingest --corpus /corpus/corpus.json --publish
+python -m ragscale.benchmark --docs 1000 --output local-benchmark.json
 ```
 
-Read [the complete deployment guide](docs/GETTING-STARTED.md) before running. Keep services private and generated keys out of Git. Run the live-service/GPU acceptance suite before real traffic.
+## Deployment
 
-## Explore the project
+| Component | Deployment profile |
+| --- | --- |
+| Retrieval | Qdrant dense and sparse search, access filters, rank fusion, cross-encoder reranking |
+| Model services | Sentence Transformers embeddings and an OpenAI-compatible vLLM endpoint |
+| Caching | Redis exact and guarded semantic response reuse, plus query embedding reuse |
+| Ingestion and recovery | Versioned PDF, DOCX, Markdown, and TXT ingestion, staged publication, checksummed cold archives |
+| Operations | Compose and Kubernetes manifests, Prometheus, Grafana, and a live evaluation harness |
 
-| Purpose | Location |
-|---|---|
-| Product interface | `ragscale/static/production.html`, `console.css`, `console.js` |
-| Production pipeline | `ragscale/prod/service.py`, `clients.py`, `cache.py` |
-| Ingestion and cold tier | `ragscale/prod/ingest.py`, `semantic_chunking.py`, `archive.py` |
-| Evaluation | `evaluation/runner.py`, `retrieval_ablation.py` |
-| Training | `training/train_llm.py`, `train_retriever.py` |
-| Release and operations | `deploy/`, `.github/workflows/`, `docs/` |
+Start with the deployment guide for generated secrets, private service networking, corpus publication, and readiness. GitHub CI covers the local lab and Redis/Qdrant integration. GPU inference, full cluster recovery, and load and security acceptance require testing on the target infrastructure. [Getting started](docs/GETTING-STARTED.md) · [Deployment runbook](docs/DEPLOYMENT.md) · [Validation matrix](docs/VALIDATION.md)
 
-```bash
-python -m pip install '.[production,documents,dev]'
-python -m unittest discover -s tests -v
-python scripts/validate_repo.py
-```
+## Contributing
 
-[Security policy](SECURITY.md) · [Operator runbook](docs/DEPLOYMENT.md) · [Cold archive runbook](docs/COLD-STORAGE.md) · [Commercial readiness](docs/COMMERCIAL-READINESS.md) · [Contributing](CONTRIBUTING.md)
+Reproducible retrieval failures, benchmark results, and documentation fixes are welcome. Include the profile, corpus size, expected behavior, and a synthetic reproduction. Use private reporting for possible vulnerabilities. [Contribution guide](CONTRIBUTING.md) · [Discussions](https://github.com/harshalDharpure/Production-Enterprise-RAG-Building/discussions) · [Security policy](SECURITY.md)
 
-## Roadmap
+If you use the lab, [star it](https://github.com/harshalDharpure/Production-Enterprise-RAG-Building), [fork it](https://github.com/harshalDharpure/Production-Enterprise-RAG-Building/fork), or [follow Harshal Dharpure](https://github.com/harshalDharpure) for more projects.
 
-- [x] Version-aware source evidence and authorization-aware retrieval
-- [x] Real distributed service deployment definitions and model integrations
-- [x] Semantic preprocessing, archive/recovery workflow and local console
-- [x] Reproducible regression and quality gates
-- [ ] Run full service integration, GPU measurements and failure recovery on target infrastructure
-- [ ] Independent security review, OIDC and TLS gateway integration
-- [ ] Multi-region HA, customer corpus evaluation and operational SLA acceptance
-
-## Credit and license
-
-Inspired by Bhavishya Pandit's *Why RAG Architectures Fail at Scale*. The architecture and implementation are original; the PDF and its design artwork are not redistributed. [All-page traceability](docs/PDF-TRACEABILITY.md) identifies which engineering principles were implemented, what remains to measure, and which pages were editorial.
-
-MIT licensed code. Model and third-party dependencies have their own licenses; review those before commercial deployment.
-=======
+RAGScale Enterprise is [MIT licensed](LICENSE). The design was inspired by Bhavishya Pandit’s *Why RAG Architectures Fail at Scale*. [Design traceability and attribution](docs/PDF-TRACEABILITY.md)
